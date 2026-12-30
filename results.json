@@ -1,0 +1,520 @@
+{
+  "data": "100% synthetic procedural renderer; no real jute images",
+  "seed": 42,
+  "split_sizes": {
+    "train": 480,
+    "val": 120,
+    "test": 160,
+    "test_lighting_shift": 160
+  },
+  "split_trays": {
+    "train": 60,
+    "val": 15,
+    "test": 20,
+    "test_lighting_shift": 20
+  },
+  "feature_names": [
+    "coverage",
+    "chroma_r",
+    "chroma_g",
+    "chroma_b",
+    "ratio_r_g",
+    "ratio_r_b",
+    "hue_mean",
+    "sat_mean",
+    "val_mean",
+    "val_std",
+    "val_p10_rel",
+    "val_p90_rel",
+    "defect_fraction",
+    "lustre_fraction",
+    "dark_fraction",
+    "grad_mag_mean",
+    "grad_mag_std",
+    "grad_anisotropy",
+    "texture_entropy",
+    "strand_width_est",
+    "strand_width_std",
+    "components_per_kpx",
+    "component_size_mean",
+    "colour_std_rel"
+  ],
+  "train_loss_final": 0.08836147543268397,
+  "training_augmentation": "one generic colour-jitter copy per training bundle (random per-channel gains); baselines unaugmented",
+  "epochs_run": 210,
+  "val": {
+    "mlp": {
+      "n": 120,
+      "accuracy": 0.925,
+      "macro_f1": 0.9304966852039451,
+      "grade_mae": 0.075,
+      "within_one_accuracy": 1.0,
+      "per_grade_accuracy": [
+        1.0,
+        0.92,
+        0.84375,
+        0.9130434782608695,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          23,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          27,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          21,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          24
+        ]
+      ]
+    },
+    "colour_rule": {
+      "n": 120,
+      "accuracy": 0.75,
+      "macro_f1": 0.7442651657285804,
+      "grade_mae": 0.25,
+      "within_one_accuracy": 1.0,
+      "per_grade_accuracy": [
+        1.0,
+        0.6,
+        0.75,
+        0.5652173913043478,
+        0.9166666666666666
+      ],
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          15,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          24,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          13,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          22
+        ]
+      ]
+    },
+    "naive_defect_count": {
+      "n": 120,
+      "accuracy": 0.7333333333333333,
+      "macro_f1": 0.7412010572253981,
+      "grade_mae": 0.26666666666666666,
+      "within_one_accuracy": 1.0,
+      "per_grade_accuracy": [
+        0.75,
+        0.84,
+        0.59375,
+        0.6086956521739131,
+        0.9166666666666666
+      ],
+      "confusion_matrix": [
+        [
+          12,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          21,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          19,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          14,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          22
+        ]
+      ]
+    }
+  },
+  "test": {
+    "mlp": {
+      "n": 160,
+      "accuracy": 0.90625,
+      "macro_f1": 0.9035103572808489,
+      "grade_mae": 0.125,
+      "within_one_accuracy": 0.9875,
+      "per_grade_accuracy": [
+        0.9523809523809523,
+        0.875,
+        0.8275862068965517,
+        0.8928571428571429,
+        0.9655172413793104
+      ],
+      "confusion_matrix": [
+        [
+          40,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          28,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          5,
+          24,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          25,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          28
+        ]
+      ]
+    },
+    "colour_rule": {
+      "n": 160,
+      "accuracy": 0.8375,
+      "macro_f1": 0.8228260977862867,
+      "grade_mae": 0.1625,
+      "within_one_accuracy": 1.0,
+      "per_grade_accuracy": [
+        0.9761904761904762,
+        0.71875,
+        0.7586206896551724,
+        0.6785714285714286,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          41,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          23,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          22,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          19,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          29
+        ]
+      ]
+    },
+    "naive_defect_count": {
+      "n": 160,
+      "accuracy": 0.7,
+      "macro_f1": 0.6787895463127345,
+      "grade_mae": 0.30625,
+      "within_one_accuracy": 0.99375,
+      "per_grade_accuracy": [
+        0.9047619047619048,
+        0.75,
+        0.5517241379310345,
+        0.5,
+        0.6896551724137931
+      ],
+      "confusion_matrix": [
+        [
+          38,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          24,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          16,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          5,
+          14,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          20
+        ]
+      ]
+    }
+  },
+  "test_lighting_shift": {
+    "mlp": {
+      "n": 160,
+      "accuracy": 0.76875,
+      "macro_f1": 0.7506233418665131,
+      "grade_mae": 0.25,
+      "within_one_accuracy": 0.99375,
+      "per_grade_accuracy": [
+        0.5625,
+        0.7142857142857143,
+        0.5925925925925926,
+        0.8918918918918919,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          18,
+          13,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          20,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          16,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          33,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          36
+        ]
+      ]
+    },
+    "colour_rule": {
+      "n": 160,
+      "accuracy": 0.225,
+      "macro_f1": 0.09863013698630138,
+      "grade_mae": 1.4,
+      "within_one_accuracy": 0.48125,
+      "per_grade_accuracy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          2,
+          24,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          16,
+          11
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          26
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          37
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          36
+        ]
+      ]
+    },
+    "naive_defect_count": {
+      "n": 160,
+      "accuracy": 0.74375,
+      "macro_f1": 0.7424055169559487,
+      "grade_mae": 0.25625,
+      "within_one_accuracy": 1.0,
+      "per_grade_accuracy": [
+        0.875,
+        0.7857142857142857,
+        0.6296296296296297,
+        0.6216216216216216,
+        0.8055555555555556
+      ],
+      "confusion_matrix": [
+        [
+          28,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          22,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          17,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          23,
+          8
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          29
+        ]
+      ]
+    }
+  },
+  "segmentation_test": {
+    "mean_iou": 0.9987563901095019,
+    "min_iou": 0.9883720930232558,
+    "defect_fraction_mae": 0.007561550200780823,
+    "strand_width_corr": 0.9393508314473148
+  },
+  "segmentation_example": {
+    "example_iou": 0.9997544204322201
+  },
+  "runtime_seconds": 91.27
+}
